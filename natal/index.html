@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="theme-color" content="#fbf4e6">
+<meta name="theme-color" id="theme-color" content="#f7f3e9">
 <meta name="description" content="Cânticos da Missa do Galo, 24 de dezembro de 2026, 22h30, Igreja da Paz, Póvoa de Santa Iria. Letras por momento da celebração e modo músico com acordes e tom.">
 <meta property="og:title" content="Missa do Galo · Natal 2026 · Póvoa de Santa Iria">
 <meta property="og:description" content="Os cânticos da noite de Natal, por momento da celebração, para acompanhar no telemóvel. Modo músico com acordes.">
@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%230c1a3a'/%3E%3Cpath d='M12 3c.5 5 4 8.5 9 9-5 .5-8.5 4-9 9-.5-5-4-8.5-9-9 5-.5 8.5-4 9-9z' fill='%23ffd45e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <script>
 /* Aplica tema, tamanho da letra e modo antes da primeira pintura (evita o salto de tema). */
 (function(){try{var r=document.documentElement,t=localStorage.getItem("cc-theme");if(t==="dark"||t==="light")r.dataset.theme=t;var f=parseInt(localStorage.getItem("cc-fs"),10);if(f>=16&&f<=26)r.style.setProperty("--fs",f+"px");var m=location.hash==="#musico"?"musico":localStorage.getItem("cc-mode");if(m==="musico")r.dataset.mode="musico"}catch(e){}})();
@@ -28,7 +28,7 @@
   --fs:19px; --gutter:clamp(16px,4vw,32px); --bar:56px;
   --r-sm:8px; --r-md:12px; --r-lg:16px;
   --shadow:0 1px 2px rgba(22,56,98,.05),0 12px 32px -16px rgba(22,56,98,.14);
-  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,"Courier New",monospace;
 }
@@ -225,107 +225,94 @@ footer p+p{margin-top:8px}
 @media print{.skip,.tools,.bar{display:none}.song{break-inside:avoid;box-shadow:none}}
 
 /* ==================== NATAL ==================== */
-/* Noite de Belém: céu azul escuro com a estrela, presépio desenhado, o galo a cantar no telhado, luzinhas e neve.
-   A letra e os acordes ficam sempre em cartões lisos (creme de dia, azul noite no modo escuro). */
+/* Programa de uma noite de Natal: capa azul-tinta com filetes dourados finos e uma estrela de Belém geométrica;
+   títulos em Cormorant Garamond, texto corrido em Inter; vermelho litúrgico só nas rubricas (refrão, repete) e nos acordes.
+   A letra e os acordes ficam em folhas lisas (marfim de dia, azul noite no modo escuro). Movimento: só um lume lento na estrela. */
 :root{
-  --bg:#fbf4e6; --paper:#fffdf8; --ink:#1f2430; --muted:#596070; --line:#e9dec8; --line-2:#f2eadb;
-  --blue:#14553a; --blue-hover:#1c6b4a; --on-blue:#ffffff;
-  --red:#b3261e; --title:#a3201a; --cane:#ffffff;
-  --gold-accent:#c2952f; --gold-ink:#7a5a12; --gold-soft:#e2cc92; --chord:#b3261e;
-  --chip:#edf3ea; --chip-hover:#dfeadc; --focus:#14553a;
-  --shadow:0 1px 2px rgba(60,40,10,.06),0 14px 32px -18px rgba(60,40,10,.22);
-  --fest:"Mountains of Christmas","Fraunces",Georgia,"Times New Roman",serif;
+  --bg:#f7f3e9; --paper:#fffdf8; --ink:#1c1d24; --muted:#5a5c66; --line:#e3dbc9; --line-2:#eee8da;
+  --blue:#1a2744; --blue-hover:#26365c; --on-blue:#ffffff;
+  --red:#8c1d24; --title:#1a2744;
+  --gold-accent:#a8843a; --gold-ink:#765819; --gold-soft:#d8c594; --chord:#8c1d24;
+  --chip:#efeadd; --chip-hover:#e6dfcd; --focus:#1a2744;
+  --shadow:0 1px 2px rgba(30,25,10,.05);
+  --display:"Cormorant Garamond","EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --r-sm:4px; --r-md:6px; --r-lg:8px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0b1322; --paper:#131d31; --ink:#f1ebdc; --muted:#a9b1c3; --line:#27334d; --line-2:#1e2940;
-  --blue:#8fd6ab; --blue-hover:#a8e3c0; --on-blue:#0b1322;
-  --red:#ff8f80; --title:#f6d98f; --cane:#f1ebdc;
-  --gold-accent:#e0b85a; --gold-ink:#ecc873; --gold-soft:#6d5a2c; --chord:#ffb35c;
-  --chip:#1b2740; --chip-hover:#253453; --focus:#ecc873; --shadow:none; color-scheme:dark}}
+  --bg:#090d18; --paper:#10162a; --ink:#ece6d8; --muted:#a5aab9; --line:#262e45; --line-2:#1c2338;
+  --blue:#e0c683; --blue-hover:#ecd79e; --on-blue:#0b0f1c;
+  --red:#eb9d94; --title:#f1e7cd;
+  --gold-accent:#c9a85c; --gold-ink:#d9bd77; --gold-soft:#5f5130; --chord:#f0a79d;
+  --chip:#182038; --chip-hover:#212b49; --focus:#e0c683; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0b1322; --paper:#131d31; --ink:#f1ebdc; --muted:#a9b1c3; --line:#27334d; --line-2:#1e2940;
-  --blue:#8fd6ab; --blue-hover:#a8e3c0; --on-blue:#0b1322;
-  --red:#ff8f80; --title:#f6d98f; --cane:#f1ebdc;
-  --gold-accent:#e0b85a; --gold-ink:#ecc873; --gold-soft:#6d5a2c; --chord:#ffb35c;
-  --chip:#1b2740; --chip-hover:#253453; --focus:#ecc873; --shadow:none; color-scheme:dark}
+  --bg:#090d18; --paper:#10162a; --ink:#ece6d8; --muted:#a5aab9; --line:#262e45; --line-2:#1c2338;
+  --blue:#e0c683; --blue-hover:#ecd79e; --on-blue:#0b0f1c;
+  --red:#eb9d94; --title:#f1e7cd;
+  --gold-accent:#c9a85c; --gold-ink:#d9bd77; --gold-soft:#5f5130; --chord:#f0a79d;
+  --chip:#182038; --chip-hover:#212b49; --focus:#e0c683; --shadow:none; color-scheme:dark}
 
 .wrap{padding-top:16px}
 
-/* Cabeçalho: a noite de Belém (igual nos dois temas, porque é de noite) */
-.night{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:48px 20px 0;color:#eaf0fb;border:1px solid #24345c;
-  background:
-    radial-gradient(2px 2px at 9% 24%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 22% 12%,#ffe9a8 50%,transparent 52%),
-    radial-gradient(1.5px 1.5px at 36% 30%,#fff 50%,transparent 52%),radial-gradient(2px 2px at 68% 16%,#fff 50%,transparent 52%),
-    radial-gradient(1.5px 1.5px at 84% 27%,#ffe9a8 50%,transparent 52%),radial-gradient(1.5px 1.5px at 93% 11%,#fff 50%,transparent 52%),
-    radial-gradient(120% 70% at 50% 100%,#2c4f93 0%,transparent 62%),
-    linear-gradient(180deg,#070f26 0%,#11265a 68%,#1b3877 100%);
-  box-shadow:0 18px 40px -24px rgba(8,16,40,.7)}
-.night>p,.night>h1{position:relative;z-index:3}
-.night .eyebrow{color:#f5d581;font-size:.8125rem}
-.night h1{margin-top:6px;font-family:var(--fest);font-weight:700;font-size:clamp(2.9rem,2rem + 5.4vw,4.5rem);line-height:1;letter-spacing:.01em;color:#fff7df;text-shadow:0 2px 0 rgba(0,0,0,.3),0 0 28px rgba(255,220,130,.25);font-variation-settings:normal}
-.quando{margin:14px 0 0;font-size:1.0625rem;font-weight:600;line-height:1.4;color:#ffffff;text-wrap:balance}
-.onde{margin:4px auto 0;max-width:36ch;font-size:.875rem;line-height:1.5;color:#cfdaf0;text-wrap:balance}
-.scene{position:relative;z-index:1;display:block;width:calc(100% + 40px);max-width:none;margin:4px -20px 0;height:clamp(180px,46vw,260px)}
-.lights{position:absolute;z-index:4;left:0;right:0;top:0;height:30px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 5 Q30 17 60 5 Q90 17 120 5' fill='none' stroke='%236f81a8' stroke-width='1.5'/%3E%3C/svg%3E") center top repeat-x}
-.lights::before,.lights::after{content:"";position:absolute;inset:0;background-position:center top;background-repeat:repeat-x}
-.lights::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30'%3E%3Crect x='27.5' y='10' width='5' height='4' rx='1' fill='%23cfd6e4'/%3E%3Cellipse cx='30' cy='20' rx='4.5' ry='6.5' fill='%23ff5a4f'/%3E%3Crect x='147.5' y='10' width='5' height='4' rx='1' fill='%23cfd6e4'/%3E%3Cellipse cx='150' cy='20' rx='4.5' ry='6.5' fill='%2352d68a'/%3E%3C/svg%3E")}
-.lights::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30'%3E%3Crect x='87.5' y='10' width='5' height='4' rx='1' fill='%23cfd6e4'/%3E%3Cellipse cx='90' cy='20' rx='4.5' ry='6.5' fill='%23ffd45e'/%3E%3Crect x='207.5' y='10' width='5' height='4' rx='1' fill='%23cfd6e4'/%3E%3Cellipse cx='210' cy='20' rx='4.5' ry='6.5' fill='%236fc3ff'/%3E%3C/svg%3E")}
-.snow{position:absolute;z-index:2;inset:0;pointer-events:none}
-.snow i{position:absolute;top:-12px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:0}
-@media (prefers-reduced-motion:no-preference){
-  .lights::before{animation:pisca 2.4s ease-in-out infinite}
-  .lights::after{animation:pisca 2.4s ease-in-out -1.2s infinite}
-  .snow i{animation:neve var(--d) linear var(--dl) infinite}
-  .scene .tw{animation:cintila 3.6s ease-in-out infinite}
-  .scene .tw:nth-child(3n){animation-delay:-1.2s}
-  .scene .tw:nth-child(4n+1){animation-delay:-2.3s}
-  .scene .belem{transform-box:fill-box;transform-origin:center;animation:brilha 4s ease-in-out infinite}
-  .scene .nt{animation:canta 3.2s ease-in-out infinite}
-  .scene .nt.b{animation-delay:-1.6s}
-  .scene .galo{transform-box:fill-box;transform-origin:50% 100%;animation:galo 3.2s ease-in-out infinite}
-}
-@keyframes pisca{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes neve{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:.85}92%{opacity:.85}100%{transform:translate3d(var(--x),var(--h,520px),0);opacity:0}}
-@keyframes cintila{0%,100%{opacity:1}50%{opacity:.25}}
-@keyframes brilha{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@keyframes canta{0%{transform:translate(0,6px);opacity:0}25%{opacity:1}100%{transform:translate(10px,-18px);opacity:0}}
-@keyframes galo{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
-/* Movimento reduzido: sem animações em ciclo (a regra geral só encurta a duração, o que faria piscar) */
-@media (prefers-reduced-motion:reduce){.lights::before,.lights::after,.snow i,.scene *{animation:none!important}.snow{display:none}}
+/* Capa (igual nos dois temas: é de noite) */
+.cover{position:relative;padding:44px 28px 44px;border-radius:2px;color:#e9e2d0;
+  background:radial-gradient(90% 55% at 50% 0%,#18244d 0%,rgba(24,36,77,0) 72%),#0a0f20}
+.cover::before,.cover::after{content:"";position:absolute;pointer-events:none}
+.cover::before{inset:8px;border:1px solid rgba(201,168,92,.6)}
+.cover::after{inset:12px;border:1px solid rgba(201,168,92,.22)}
+.cover .star{display:block;width:60px;height:90px;margin:0 auto 12px;color:#dcc07a}
+.cover .eyebrow{color:#dcc07a;font-size:.6875rem;letter-spacing:.26em}
+.cover h1{margin-top:14px;font-family:var(--display);font-weight:500;font-size:clamp(2.5rem,1.8rem + 3.4vw,3.6rem);line-height:1.04;letter-spacing:.005em;color:#f7f0dd;font-variation-settings:normal}
+.alt{margin:10px 0 0;font-family:var(--display);font-style:italic;font-weight:500;font-size:1.5rem;line-height:1.2;color:#dcc07a}
+.filet{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto;color:#c9a85c}
+.filet::before,.filet::after{content:"";width:56px;height:1px;background:currentColor;opacity:.8}
+.filet i{width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg)}
+.quando{margin:0;font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.8;color:#f7f0dd;text-wrap:balance}
+.onde{margin:6px auto 0;max-width:34ch;font-size:.875rem;line-height:1.5;color:#bcc2d2;text-wrap:balance}
+.verso{margin:0 auto;max-width:25em}
+.verso p{margin:0;font-family:var(--display);font-style:italic;font-weight:500;font-size:1.3125rem;line-height:1.35;color:#ece5d2;text-wrap:balance}
+.verso .nb{white-space:nowrap}
+.verso cite{display:block;margin-top:10px;font-family:var(--body);font-style:normal;font-size:.6875rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#dcc07a}
+@media (prefers-reduced-motion:no-preference){.cover .star{animation:lume 7s ease-in-out infinite}}
+@keyframes lume{0%,100%{opacity:1}50%{opacity:.62}}
 
-.lead{margin-top:20px}
+.lead{margin-top:24px}
 .tools{margin-top:16px}
 .search{margin-top:16px}
 .found:empty{display:none}
+.btn,.seg,.search input,.play,.moments a{border-radius:var(--r-md)}
 
-/* Momentos: título festivo com um pequeno desenho */
-.moment>h2{font-family:var(--fest);font-weight:700;font-size:1.75rem;line-height:1.1;letter-spacing:.01em;gap:12px;text-align:center}
-.moment>h2 svg{width:24px;height:24px;margin-right:-2px;fill:currentColor;color:var(--red)}
-.moment>h2::before,.moment>h2::after{height:2px;background:repeating-linear-gradient(90deg,var(--gold-soft) 0 6px,transparent 6px 12px)}
+/* Momentos: versaletes entre filetes dourados */
+.moment{margin-top:56px}
+.moment>h2{gap:14px;font-family:var(--display);font-weight:700;font-size:1.125rem;line-height:1.3;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--title)}
+.moment>h2 span{text-wrap:balance}
+.moment>h2::before,.moment>h2::after{min-width:16px;background:var(--gold-accent);opacity:.7}
 
-/* Cartão de cada cântico: fita de bengala doce no topo */
-.song{position:relative;overflow:hidden;padding-top:calc(clamp(16px,4vw,24px) + 6px)}
-.song::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(135deg,var(--red) 0 10px,var(--cane) 10px 20px)}
-.song h3{color:var(--title)}
-.stanza.refrain{border-left-color:var(--red)}
-.nota{margin:12px 0 0;padding:10px 14px;border-radius:var(--r-md);background:var(--chip);color:var(--ink);font-size:.9375rem;line-height:1.5}
+/* Folha de cada cântico */
+.song{border-radius:var(--r-lg)}
+.song h3{font-weight:600;font-size:1.875rem;line-height:1.1;letter-spacing:0;color:var(--title);font-variation-settings:normal}
+.sub{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.1875rem;line-height:1.3}
+.pl-title{font-size:1.1875rem}
+/* Rubricas a vermelho, como nos livros litúrgicos */
+.stanza.refrain{border-left:2px solid var(--red)}
+.lab{color:var(--red)}
+.rep{padding:0;border:0;border-radius:0;font-size:.8125rem;font-style:italic;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--red)}
+.sheet .rf{color:var(--ink)}
+.when{margin:6px 0 0;font-size:.8125rem;line-height:1.4;color:var(--gold-ink)}
+.nota{margin:12px 0 0;padding:10px 14px;border-left:2px solid var(--gold-accent);background:var(--chip);color:var(--ink);font-size:.9375rem;line-height:1.5}
 .nota .lab{display:inline;margin:0 8px 0 0}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .meta p{margin:0}
-.tom{padding:5px 12px;border-radius:999px;background:var(--blue);color:var(--on-blue);font-size:.875rem;font-weight:600;line-height:1.4}
+.tom{padding:5px 12px;border-radius:var(--r-sm);background:var(--blue);color:var(--on-blue);font-size:.875rem;font-weight:600;line-height:1.4}
 .tom span{font-weight:400}
-.capo{margin:0;border-radius:999px;padding:5px 12px;font-size:.8125rem;line-height:1.4}
-.folha{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.capo{margin:0;padding:5px 12px;font-size:.8125rem;line-height:1.4}
+.folha{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:.8125rem;line-height:1.4;color:var(--muted)}
 .transp{display:flex;width:max-content}
-.rep{border-color:var(--gold-accent)}
-.when{margin:6px 0 0;font-size:.8125rem;line-height:1.4;color:var(--gold-ink)}
 
 /* Opções A e B do mesmo momento: separadores */
 .opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:16px}
-.opts button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;min-height:60px;padding:10px 14px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--body);text-align:left;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
-.opts button b{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
-.opts button span{font-size:.9375rem;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.opts button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;min-height:60px;padding:10px 14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--body);text-align:left;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+.opts button b{font-size:.6875rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+.opts button span{font-family:var(--display);font-size:1.1875rem;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
 .opts button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
 .opts button[aria-pressed="true"] b{color:inherit}
 .opts button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -333,92 +320,30 @@ footer p+p{margin-top:8px}
 main:not(.searching) .song.opt-off{display:none}
 main.searching .opts{display:none}
 
-footer .feliz{font-family:var(--fest);font-weight:700;font-size:1.5rem;color:var(--title);margin-bottom:8px}
-@media print{.night{background:none;color:#000;border:0;box-shadow:none;padding-top:0}.night h1,.night .eyebrow,.quando,.onde{color:#000;text-shadow:none}.scene,.lights,.snow,.search,.opts,.player{display:none!important}main .song.opt-off{display:block!important}.song::before{display:none}}
-.moment>h2 span{text-wrap:balance}
+footer .feliz{margin-bottom:8px;font-family:var(--display);font-style:italic;font-weight:500;font-size:1.5rem;color:var(--title)}
+@media print{.cover{background:none;color:#000;padding:0}.cover::before,.cover::after{display:none}.cover h1,.cover .eyebrow,.alt,.quando,.onde,.verso p,.verso cite{color:#000}.search,.opts,.player{display:none!important}main .song.opt-off{display:block!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar para os cânticos</a>
 <div class="wrap">
   <header class="top">
-    <div class="night">
-      <div class="lights" aria-hidden="true"></div>
-      <div class="snow" id="snow" aria-hidden="true"></div>
-      <p class="eyebrow">Natal do Senhor</p>
-      <h1>Missa do Galo</h1>
-      <p class="quando">Igreja da Paz · 24 de dezembro de 2026, 22h30</p>
-      <p class="onde">Paróquia de Nossa Senhora do Rosário de Fátima, Póvoa de Santa Iria</p>
-      <svg class="scene" viewBox="0 0 720 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient>
-          <linearGradient id="raio" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
-        </defs>
-        <g fill="#fff7dc">
-          <circle class="tw" cx="48" cy="38" r="2"/><circle cx="112" cy="82" r="1.4"/><circle class="tw" cx="176" cy="30" r="1.8"/><circle cx="236" cy="70" r="1.3"/>
-          <circle class="tw" cx="292" cy="26" r="1.6"/><circle cx="528" cy="84" r="1.4"/><circle class="tw" cx="572" cy="28" r="2"/><circle cx="624" cy="86" r="1.3"/>
-          <circle class="tw" cx="680" cy="44" r="1.8"/><circle cx="150" cy="128" r="1.2"/><circle cx="600" cy="132" r="1.2"/>
-        </g>
-        <!-- estrela de Belém e o seu raio -->
-        <path d="M462 54 L384 150 L400 160z" fill="url(#raio)"/>
-        <circle cx="468" cy="46" r="34" fill="url(#glow)"/>
-        <path class="belem" d="M468 16c2 20 10 28 30 30-20 2-28 10-30 30-2-20-10-28-30-30 20-2 28-10 30-30z" fill="#ffe08a"/>
-        <!-- colinas com neve -->
-        <path d="M0 196 Q130 150 280 186 T540 180 T720 168 V260 H0z" fill="#aebfe2"/>
-        <!-- pinheiros -->
-        <g transform="translate(150 206)"><rect x="-3" y="-4" width="6" height="10" fill="#6b4226"/><path d="M0 -56 L15 -32 H8 L20 -14 H10 L24 -2 H-24 L-10 -14 H-20 L-8 -32 H-15z" fill="#1f6b48"/><path d="M0 -56 L8 -43 Q3 -39 0 -44 Q-3 -39 -8 -43z" fill="#fff"/><circle cx="-8" cy="-10" r="2.4" fill="#ffd45e"/><circle cx="7" cy="-22" r="2.4" fill="#ff6b5e"/><circle cx="3" cy="-7" r="2.2" fill="#7fd0ff"/><circle cx="-4" cy="-28" r="2" fill="#ffd45e"/></g>
-        <g transform="translate(596 196) scale(.85)"><rect x="-3" y="-4" width="6" height="10" fill="#6b4226"/><path d="M0 -56 L15 -32 H8 L20 -14 H10 L24 -2 H-24 L-10 -14 H-20 L-8 -32 H-15z" fill="#1f6b48"/><path d="M0 -56 L8 -43 Q3 -39 0 -44 Q-3 -39 -8 -43z" fill="#fff"/><circle cx="8" cy="-10" r="2.4" fill="#ff6b5e"/><circle cx="-6" cy="-22" r="2.4" fill="#ffd45e"/><circle cx="-3" cy="-7" r="2.2" fill="#7fd0ff"/></g>
-        <g transform="translate(226 200) scale(.55)"><rect x="-3" y="-4" width="6" height="10" fill="#6b4226"/><path d="M0 -56 L15 -32 H8 L20 -14 H10 L24 -2 H-24 L-10 -14 H-20 L-8 -32 H-15z" fill="#256f4d"/><path d="M0 -56 L8 -43 Q3 -39 0 -44 Q-3 -39 -8 -43z" fill="#fff"/></g>
-        <path d="M0 228 Q180 198 360 218 T720 210 V260 H0z" fill="#e6edf9"/>
-        <!-- cabana do presépio -->
-        <g transform="translate(360 224)">
-          <ellipse cx="0" cy="-36" rx="104" ry="64" fill="url(#glow)" opacity=".5"/>
-          <path d="M-66 0 V-50 L0 -90 L66 -50 V0z" fill="#3f2914"/>
-          <path d="M-58 0 V-46 L0 -80 L58 -46 V0z" fill="#f2b955" opacity=".42"/>
-          <rect x="-70" y="-52" width="8" height="52" rx="2" fill="#7a4d24"/><rect x="62" y="-52" width="8" height="52" rx="2" fill="#7a4d24"/>
-          <path d="M-90 -46 L0 -100 L90 -46 L82 -38 L0 -86 L-82 -38z" fill="#8f5c2a"/>
-          <path d="M-92 -47 L0 -102 L92 -47 Q72 -47 60 -57 Q46 -58 38 -70 Q24 -72 14 -84 Q5 -84 0 -91 Q-5 -84 -14 -84 Q-24 -72 -38 -70 Q-46 -58 -60 -57 Q-72 -47 -92 -47z" fill="#fff"/>
-          <!-- Maria -->
-          <path d="M-46 0 Q-46 -36 -31 -36 Q-16 -36 -16 0z" fill="#3b7bd0"/>
-          <circle cx="-31" cy="-44" r="10.5" fill="#3b7bd0"/><circle cx="-29.5" cy="-42.5" r="7.5" fill="#f7d7b8"/>
-          <path d="M-33.5 -43 q1.5 1.6 3 0 M-28 -43 q1.5 1.6 3 0" stroke="#5a3a22" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-          <path d="M-31 -39 q1.8 1.4 3.6 0" stroke="#c0604a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-          <!-- José -->
-          <path d="M16 0 Q16 -40 31 -40 Q46 -40 46 0z" fill="#9a6a3c"/>
-          <circle cx="31" cy="-48" r="8" fill="#f1c9a5"/>
-          <path d="M23 -47 a8 8 0 0 0 16 0 q-8 3.5 -16 0z" fill="#6b4226"/>
-          <path d="M22.5 -50 a8.500 8.500 0 0 1 17 0 q-8.500 -3.500 -17 0z" fill="#c2552f"/>
-          <circle cx="28" cy="-48.6" r="1" fill="#3a2412"/><circle cx="33.5" cy="-48.6" r="1" fill="#3a2412"/>
-          <path d="M53 0 V-58 q0 -8 -7 -8" stroke="#d6b07a" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <!-- manjedoura e o Menino -->
-          <path d="M-10 0 L8 -14 M10 0 L-8 -14" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>
-          <path d="M-13 -16 H13 L9 -6 H-9z" fill="#c08a45"/>
-          <path d="M-12 -16 l-3 -4 M-5 -16 l-1 -5 M6 -16 l2 -5 M12 -16 l3 -4" stroke="#f3cf5b" stroke-width="1.6" stroke-linecap="round"/>
-          <ellipse cx="2" cy="-19" rx="9" ry="5" fill="#fff"/>
-          <circle cx="-7" cy="-21" r="7.5" fill="none" stroke="#ffe08a" stroke-width="1.5"/><circle cx="-7" cy="-21" r="4.5" fill="#f7d7b8"/>
-        </g>
-        <!-- o galo, no telhado, a cantar -->
-        <g transform="translate(360 124)"><g class="galo">
-          <path d="M-3 0 V-9 M4 0 V-9" stroke="#f0a52c" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M-13 -17 Q-36 -14 -38 -36 Q-27 -27 -13 -27z" fill="#1f8a5a"/>
-          <path d="M-13 -19 Q-32 -26 -28 -48 Q-20 -35 -10 -30z" fill="#d7322a"/>
-          <path d="M-12 -22 Q-22 -36 -14 -52 Q-11 -38 -5 -32z" fill="#ffc94d"/>
-          <path d="M-16 -15 Q-19 -31 -4 -31 Q4 -31 6 -41 Q8 -52 17 -50 Q26 -47 23 -36 Q20 -14 4 -9 Q-9 -6 -16 -15z" fill="#fff4dc"/>
-          <path d="M-9 -22 q9 -7 15 2 q-7 9 -15 -2z" fill="#efd3a0"/>
-          <path d="M9 -49 q0 -9 5 -5 q2 -8 6 -2 q5 -4 4 5z" fill="#d7322a"/>
-          <path d="M22 -44 l12 -4 l-11 8z M22 -40 l10 4 l-11 1z" fill="#f0a52c"/>
-          <circle cx="21" cy="-33" r="3.2" fill="#d7322a"/>
-          <circle cx="17" cy="-43.5" r="1.7" fill="#2a1a10"/>
-          <path d="M4 -34 q9 5 18 1 l0 5 q-10 4 -19 -1z" fill="#1f8a5a"/><path d="M6 -30 l-2 12 l6 -1 l1 -10z" fill="#1f8a5a"/>
-        </g></g>
-        <g fill="#ffe08a">
-          <g transform="translate(408 70)"><g class="nt"><ellipse cx="0" cy="10" rx="4.6" ry="3.6" transform="rotate(-20 0 10)"/><path d="M3.2 10 V-8 l9 3 v5 l-7 -2.4 V10z"/></g></g>
-          <g transform="translate(428 96) scale(.8)"><g class="nt b"><ellipse cx="0" cy="10" rx="4.6" ry="3.6" transform="rotate(-20 0 10)"/><path d="M3.2 10 V-8 l9 3 v5 l-7 -2.4 V10z"/></g></g>
-        </g>
-        <!-- ovelhas -->
-        <g transform="translate(476 234)"><path d="M-7 -4 v9 M7 -4 v9" stroke="#3a2f2a" stroke-width="3" stroke-linecap="round"/><g fill="#fff"><circle cx="-8" cy="-12" r="8"/><circle cx="2" cy="-16" r="9"/><circle cx="11" cy="-10" r="7"/><circle cx="1" cy="-8" r="8"/></g><ellipse cx="-16" cy="-16" rx="6.5" ry="5.5" fill="#3a2f2a"/><circle cx="-18" cy="-17.5" r="1.1" fill="#fff"/><path d="M-12 -21 l4 -3" stroke="#3a2f2a" stroke-width="3" stroke-linecap="round"/></g>
-        <g transform="translate(252 238) scale(-.8 .8)"><path d="M-7 -4 v9 M7 -4 v9" stroke="#3a2f2a" stroke-width="3" stroke-linecap="round"/><g fill="#fff"><circle cx="-8" cy="-12" r="8"/><circle cx="2" cy="-16" r="9"/><circle cx="11" cy="-10" r="7"/><circle cx="1" cy="-8" r="8"/></g><ellipse cx="-16" cy="-16" rx="6.5" ry="5.5" fill="#3a2f2a"/><circle cx="-18" cy="-17.5" r="1.1" fill="#fff"/><path d="M-12 -21 l4 -3" stroke="#3a2f2a" stroke-width="3" stroke-linecap="round"/></g>
+    <div class="cover">
+      <svg class="star" viewBox="0 0 60 90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M30 2 L32.6 30 L30 88 L27.4 30z" fill="currentColor" fill-opacity=".16"/>
+        <path d="M3 30 L30 27.6 L57 30 L30 32.4z" fill="currentColor" fill-opacity=".16"/>
+        <path d="M16 16 L44 44 M44 16 L16 44" stroke-width=".8" opacity=".75"/>
+        <circle cx="30" cy="30" r="6.5"/>
+        <circle cx="30" cy="30" r="1.6" fill="currentColor" stroke="none"/>
       </svg>
+      <p class="eyebrow">Natal do Senhor</p>
+      <h1>Missa da Noite de Natal</h1>
+      <p class="alt">Missa do Galo</p>
+      <div class="filet" aria-hidden="true"><i></i></div>
+      <p class="quando">Igreja da Paz · 24 de dezembro de 2026 · 22h30</p>
+      <p class="onde">Paróquia de Nossa Senhora do Rosário de Fátima, Póvoa de Santa Iria</p>
+      <div class="filet" aria-hidden="true"><i></i></div>
+      <blockquote class="verso"><p>«Hoje, na cidade de David, <span class="nb">nasceu-vos</span> um Salvador, que é Cristo Senhor.»</p><cite>Lc 2, 11</cite></blockquote>
     </div>
     <p class="lead fieis-only">As letras dos cânticos da noite de Natal, por momento da celebração, para acompanhar no telemóvel.</p>
     <p class="lead musico-only">Folhas de acordes para o coro e os músicos: tom de cada cântico, mudança de tom e indicações para as vozes.</p>
@@ -494,14 +419,14 @@ footer .feliz{font-family:var(--fest);font-weight:700;font-size:1.5rem;color:var
 </div>
 
 <script>
-const SONGS = [{"m": "entrada", "t": "Alegrem-se os céus e a terra", "sub": "Entrai, pastores, entrai", "n": "251", "tom": "Mi menor", "nota": "Beatriz canta a 1.ª linha de cada parte; todos respondem. Se for preciso, repete-se do início.", "L": ["Mi-                    Si7       Mi-          Si7", "Alegrem-se os céus e a terra, cantemos com alegria,", "Mi-                 Si7                     Mi-", "Que nasceu o Deus Menino, filho da Virgem Maria. (bis)", "", "Mi-                 Si7       Mi-           Si7", "Entrai, pastores, entrai, por este portal sagrado,", "Mi-              Si7                      Mi-", "Vinde adorar o Menino, numas palhinhas deitado. (bis)", "", "Mi-               Si7         Mi-               Si7", "Só tenho para ofertar-Vos uma alma que Vos quer bem:", "Mi-                 Si7                      Mi-", "Prenda melhor não a tenho, tomai-a, meu doce Bem! (bis)"], "q": "Alegrem-se os céus e a terra Entrai, pastores, entrai", "rf": []}, {"m": "penitencial", "t": "Kyrie eleison", "tom": "Ré", "nota": "Sara canta; todos repetem.", "L": ["Ré Fá#- Si- Fá#- Sol Lá  Ré", "Ky_rie, Ky_ rie, e_  lei_son. (bis)", "", "Ré    Fá#- Si-   Fá#- Sol Lá  Ré", "Chris_te,  Chris_te,  e_  lei_son. (bis)", "", "Ré Fá#- Si- Fá#- Sol Lá  Ré", "Ky_rie, Ky_ rie, e_  lei_son. (bis)"], "q": "Kyrie eleison ", "audio": "audio/ensaio-01-kyrie-eleison.mp3", "audiol": "Ensaio do coro, 11 de dezembro de 2026", "rf": []}, {"m": "gloria", "t": "Glória a Deus nas alturas", "sub": "Glória a Deus na terra e nos céus", "tom": "Ré", "capo": 1, "L": ["Ré       Sol  Lá    Ré      Sol Ré           Sol        Ré   Lá Lá7", "Glória a Deus nas alturas e paz na terra aos homens por Ele ama_dos.", "", "Ré       Lá   Ré         Sol Lá", "Glória a Deus na terra e nos céus!", "Ré Lá   Sol Ré   Sol    Lá Ré", "Glória, gló_ria, paz na terra!", "", "   Ré           Sol           Ré              Lá Ré", "1. Senhor Deus, Rei dos céus, Deus Pai Todo-pode_roso.", "Ré                                             Lá           Sol        Si-", "Nós vos louvamos, nós vos bendizemos, nós vos adoramos, nós vos glorificamos.", "Ré            Sol        Lá           Ré", "Nós vos damos graças por vossa imensa glória. (Refrão)", "", "   Ré           Sol              Ré", "2. Senhor Jesus Cristo, Filho Unigénito,", "       Ré       Sol      Ré      Sol         Ré", "Senhor Deus, Cordeiro de Deus, Filho de Deus Pai.", "Si- Ré    Si-              Fá#-                    Ré", "Vós que tirais o pecado do mundo, tende piedade de nós;", "Ré      Si-                Fá#-      Mi           Si-", "Vós que tirais o pecado do mundo, acolhei a nossa súplica;", "Fá#-      Mi       Fá#-          Si-              Ré", "Vós que estais à direita do Pai, tende piedade de nós. (Refrão)", "", "   Ré                   Sol             Lá    Fá#-       Si-            Mi  Fá#-", "3. Só vós sois o Santo, só vós sois o Senhor, só vós o altíssimo, Jesus Cristo.", "Ré             Sol       Ré        Sol  Lá", "Com o Espírito Santo, na glória de Deus Pai. (Refrão)", "Sol Ré   Lá Ré", "Á___men, á__men."], "q": "Glória a Deus nas alturas Glória a Deus na terra e nos céus", "audio": "audio/ensaio-02-gloria.mp3", "audiol": "Ensaio do coro, 11 de dezembro de 2026", "rf": ["Glória a Deus na terra e nos céus!"]}, {"m": "salmo", "t": "Hoje nasceu o nosso Salvador", "sub": "Salmo 95 (96)", "tom": "Lá", "L": ["Lá      Fá#-  Ré       Si- Mi   Si-   Ré        Mi", "Hoje nasceu o nosso Salva__dor, Jesus Cristo, Senhor!", "Fá#-    Ré    Si- Mi Ré Mi Lá", "Hoje nasceu o nos_so Salva_dor.", "", "   Lá                  Mi", "1. Cantai ao Senhor um cântico novo,", "Lá                Ré", "cantai ao Senhor, terra inteira,", "Si-               Ré       Mi    Mi7", "cantai ao Senhor, bendizei o seu nome.", "", "   Lá                       Mi", "2. Anunciai dia a dia a sua salvação,", "Lá                         Ré", "publicai entre as nações a sua glória,", "Si-         Ré       Mi       Mi7", "em todos os povos as suas maravilhas.", "", "   Lá                           Ré", "3. Alegrem-se os céus, exulte a terra,", "Lá                        Mi", "ressoe o mar e tudo o que ele contém,", "Lá                             Ré", "exultem os campos e tudo o que neles existe,", "Si-           Ré      Mi     Mi7", "alegrem-se as árvores das florestas.", "", "   Lá                   Ré", "4. Diante do Senhor que vem,", "Lá              Mi", "que vem para julgar a terra:", "Lá              Ré", "julgará o mundo com justiça", "Si-        Ré      Mi  Mi7", "e os povos com fidelidade."], "q": "Hoje nasceu o nosso Salvador Salmo 95 (96)"}, {"m": "aleluia", "t": "Aleluia", "sub": "Opção A", "tom": "Dó", "nota": "Carina e Sara fazem a 2.ª voz.", "L": ["Dó       Mi-7     Fá     Dó", "Aleluia, Aleluia, Aleluia,", "Fá       Dó       Sol Sol7 Dó", "Aleluia, Aleluia.           (bis)"], "q": "Aleluia Opção A"}, {"m": "aleluia", "t": "Aleluia, já nasceu o Salvador", "sub": "Opção B", "a": "Joaquín Madurga", "tom": "Mi", "L": ["Mi                   Lá            Mi", "Aleluia! Aleluia! Já nasceu o salvador!", "         Dó#-     Fá#-   Si Mi", "Aleluia! Aleluia! Adorai o  redentor!", "", "Mi                 Lá      Mi", "Escutai, amigos, a feliz notícia:", "Lá               Mi               Si         Mi", "Hoje em Belém de Judá nasceu p'ra nós o Salvador.", "", "Mi                 Lá      Mi", "Escutai, amigos, a feliz notícia:", "Lá                  Mi            Si               Mi", "Glória a Deus nas alturas e cá na terra aos homens paz.", "", "Mi                 Lá      Mi", "Escutai, amigos, a feliz notícia:", "Lá                Mi           Si          Mi", "Deus enviou o Seu Filho, Jesus Cristo Salvador."], "q": "Aleluia, já nasceu o Salvador Opção B"}, {"m": "ofertorio", "t": "O Menino está dormindo", "sub": "Natal de Évora", "tom": "Lá", "L": ["Lá            Mi           Si-          Mi  Lá", "O Menino está dormindo nas palhinhas despidinho. (bis)", "Lá             Si-       Mi7                Lá", "Os Anjos estão cantando: Por amor, tão pobrezinho! (bis)", "", "Lá            Mi           Si-       Mi   Lá", "O Menino está dormindo nos braços de S. José. (bis)", "Lá             Si-       Mi7           Lá", "Os Anjos estão cantando: Glória tibi Domine! (bis)", "", "Lá            Mi           Si-       Mi     Lá", "O Menino está dormindo nos braços da Virgem Pura. (bis)", "Lá             Si-       Mi7                 Lá", "Os Anjos estão cantando: Glória a Deus nas alturas! (bis)", "", "Lá            Mi          Si-           Mi Lá", "O Menino está dormindo um sono muito profundo. (bis)", "Lá             Si-       Mi7                Lá", "Os Anjos estão cantando: Viva o Salvador do Mundo! (bis)"], "q": "O Menino está dormindo Natal de Évora", "audio": "audio/ensaio-05-ofertorio-o-menino-esta-dormindo-2a-passagem.mp3", "audiol": "Ensaio do coro, 11 de dezembro de 2026"}, {"m": "santo", "t": "Santo", "sub": "Clássico", "tom": "Lá menor", "nota": "Carina e Sara fazem a 2.ª voz no Hossana.", "L": ["Lá- Ré- Sol Dó", "San_to, San_to,", "Lá-         Ré-          Mi4 Lá-", "Santo é o Senhor Deus do Uni_verso.", "Lá-         Ré-      Sol            Dó", "Os Céus e a terra proclamam a vossa glória.", "Lá-         Ré-   Mi4 Lá-", "Hossana nos Céus, hos_sana.", "", "Lá   Lá7 Ré-  Sol Dó      Lá- Ré-   Mi4 Lá-", "Hossana, Hossana, Hossana nos Céus.      (bis)", "", "Lá-           Ré-    Sol       Dó", "Bendito o que vem em nome do Senhor,", "Lá-         Ré-   Mi4 Lá-", "Hossana nos Céus, hos_sana.", "", "Lá   Lá7 Ré-  Sol Dó      Lá- Ré-   Mi4 Lá-", "Hossana, Hossana, Hossana nos Céus.      (bis)"], "q": "Santo Clássico", "rf": ["Hossana, Hossana, Hossana nos Céus."]}, {"m": "cordeiro", "t": "Cordeiro de Deus", "sub": "Opção A (n.º 2)", "tom": "Sol", "L": ["Sol         Dó       Ré                Sol Mi-", "Cordeiro de Deus que tiras o pecado do mun_do,", "    Lá-                            Ré", "Tem piedade de nós (Tem piedade de nós)", "    Sol                            Mi-", "Tem piedade de nós (Tem piedade de nós)", "    Lá-                            Ré", "Tem piedade de nós (Tem piedade de nós)", "    Sol        Dó     Sol", "Tem piedade de nós...", "", "Sol         Dó       Ré                Sol Mi-", "Cordeiro de Deus que tiras o pecado do mun_do,", "    Lá-                            Ré", "Tem piedade de nós (Tem piedade de nós)", "    Sol                            Mi-", "Tem piedade de nós (Tem piedade de nós)", "    Lá-                            Ré", "Tem piedade de nós (Tem piedade de nós)", "    Sol        Dó     Sol", "Tem piedade de nós...", "", "Sol         Dó       Ré                Sol Mi-", "Cordeiro de Deus que tiras o pecado do mun_do,", "         Lá-                   Ré", "Dá-nos a Tua paz (Dá-nos a Tua paz)", "         Sol                   Mi-", "Dá-nos a Tua paz (Dá-nos a Tua paz)", "         Lá-                   Ré", "Dá-nos a Tua paz (Dá-nos a Tua paz)", "         Sol Dó     Sol", "Dá-nos a Tua paz..."], "q": "Cordeiro de Deus Opção A (n.º 2)"}, {"m": "cordeiro", "t": "A paz esteja convosco", "sub": "Opção B, com o Cordeiro de Deus", "a": "Missionários da Consolata", "tom": "Mi", "L": ["Mi              Dó#-", "A paz esteja convosco,", "Fá#-               Si7", "disse Jesus aos discípulos.", "Mi                    Dó#-", "Assim como o Pai me enviou,", "Fá#-               Si7", "também vos envio a vós.", "Mi              Dó#-", "A paz esteja convosco,", "Lá      Si7 Mi", "ide e ensi__nai.", "", "Mi                     Fá#-", "Cordeiro de Deus que tirais,", "    Si7                Mi", "que tirais o pecado do mundo,", "Dó#-             Fá#-", "tende piedade de nós,", "Si7              Mi", "tende piedade de nós. (2x)", "         Dó#-      Fá#-   Si7 Mi", "3.ª vez: Dai-nos a paz, a paz_!"], "q": "A paz esteja convosco Opção B, com o Cordeiro de Deus", "audio": "audio/ensaio-09-a-paz-esteja-convosco-cordeiro-2a.mp3", "audiol": "Ensaio do coro, 11 de dezembro de 2026", "rf": []}, {"m": "comunhao", "t": "Feliz Natal, Jesus nasceu", "tom": "Dó", "L": ["Dó", "Feliz Natal, Feliz Natal,", "Ré-      Sol", "Jesus nasceu,", "Dó", "Feliz Natal! (bis)", "", "   Dó                     Ré-", "1. Vem com o Teu brilho e Teu fulgor", "Sol               Dó", "trazer ao mundo o Teu calor. (Refrão)", "", "   Dó                Ré-", "2. Ouviu os anjos proclamar", "Sol                 Dó", "a paz que os homens vem salvar. (Refrão)", "", "   Dó                  Ré-", "3. Vem das alturas o Senhor", "Sol          Dó", "manifestar o Seu amor. (Refrão)"], "q": "Feliz Natal, Jesus nasceu ", "rf": ["Feliz Natal, Feliz Natal,"]}, {"m": "acao", "t": "Noite feliz", "tom": "Sol", "L": ["   Sol", "1. Noite feliz! Noite feliz!", "Ré        Sol", "O Senhor, Deus de amor,", "Dó         Sol         Mi-", "pobrezinho nasceu em Belém.", "Dó          Sol          Mi-", "Eis na lapa Jesus, nosso bem.", "Ré              Sol    Mi-", "Dorme em paz, ó Jesus.", "Sol      Ré     Sol", "Dorme em paz, ó Jesus.", "", "   Sol", "2. Noite feliz! Noite feliz!", "Ré       Sol", "Ó Jesus, Deus da luz,", "Dó            Sol     Mi-", "quão amável é teu coração,", "Dó              Sol         Mi-", "que quiseste nascer nosso irmão", "Ré               Sol  Mi-", "e a nós todos salvar.", "Sol     Ré       Sol", "E a nós todos salvar.", "", "   Sol", "3. Noite feliz! Noite feliz!", "Ré            Sol", "Eis que no ar vem cantar", "Dó           Sol           Mi-", "aos pastores seus anjos no céu,", "Dó              Sol     Mi-", "anunciando a chegada de Deus,", "Ré            Sol  Mi-", "de Jesus Salvador.", "Sol      Ré   Sol", "De Jesus Salvador.", "", "   Sol", "4. Noite de paz! Noite de amor!", "Ré              Sol", "Tudo dorme em redor,", "Dó                    Sol      Mi-", "entre os astros que espargem a luz,", "Dó            Sol    Mi-", "indicando o Menino Jesus.", "Ré                  Sol  Mi-", "Brilha a estrela da paz.", "Sol        Ré       Sol", "Brilha a estrela da paz."], "q": "Noite feliz "}, {"m": "final", "t": "Glória in excelsis Deo", "sub": "Ah! Vinde todos à porfia", "n": "243", "tom": "Mi", "L": ["Mi                Si7 Mi", "Ah! Vinde todos à por_fia", "               Si7   Mi", "cantar um hino de louvor,", "              Si7   Mi", "hino de paz e de alegria,", "                    Si7  Mi", "que os anjos cantam ao Senhor.", "", "Mi7 Dó# Fá#- Si7 Mi Lá Si7  Dó#-   Si7 Mi Lá Mi Si7", "Gló_________ ____ri_a, in excelsis De__o!", "Mi7 Dó# Fá#- Si7 Mi Lá Si7  Dó#-   Si7 Mi Lá Mi Si7 Mi", "Gló_________ ____ri_a, in excelsis De__o!", "", "Mi               Si7 Mi", "Naquela noite ventu__rosa", "                Si7  Mi", "em que nasceu o Salvador,", "                 Si7  Mi", "os anjos com voz harmoniosa", "             Si7     Mi", "deram no céu este clamor.", "", "Mi              Si7 Mi", "Há uma voz pela cam_pina", "               Si7     Mi", "anunciando que Deus nasceu.", "                  Si7  Mi", "Naquela gruta tão pobrezinha", "                Si7 Mi", "cantam os anjos do  céu.", "", "Mi              Si7 Mi", "Ajuntai-vos aos pas_tores", "              Si7 Mi", "na lapinha de Be__lém,", "               Si7 Mi", "saudai com mil lou_vores", "                 Si7   Mi", "Deus-Amor que ao mundo vem.", "", "Mi                 Si7   Mi", "Que vemos nós! Ai, que pobreza!", "                   Si7    Mi", "É este o grão Deus dos mortais?", "                  Si7  Mi", "Palhas, presépio, só nudeza!", "               Si7     Mi", "Anjos, dizei a quem cantais?", "", "Mi               Si7 Mi", "Mas que vemos? Peque_nino", "                Si7 Mi", "sobre palhas de ani_mais", "                Si7 Mi", "reclinado o Rei Di__vino?", "              Si7     Mi", "Céus, dizei a quem cantais?"], "q": "Glória in excelsis Deo Ah! Vinde todos à porfia"}, {"m": "outros", "t": "Adeste fideles", "sub": "Momento por decidir", "tom": "Sol", "L": ["Sol    Ré7      Sol        Ré", "Adeste fideles, laeti triumphantes,", "Mi-     Ré     Lá7    Ré", "Venite, venite in Bethlehem!", "", "Sol     Dó Sol Ré    Dó  Ré Ré7", "Natum vide_te, Regem angelo_rum:", "Sol     Dó Sol              Dó     Ré7", "Venite ado_remus, Venite adoremus,", "Dó      Ré Ré7   Sol", "Venite ado_remus Dominum.", "", "   Sol           Ré7    Sol          Ré", "1. Jesus veio ao mundo, que paz e bondade,", "Mi-       Ré      Lá7         Ré", "oh quanta doçura, amor e humildade!", "", "   Sol         Ré7    Sol           Ré", "2. Jesus no presépio, mas vede que amor:", "Mi-      Ré        Lá7          Ré", "nasceu pobrezinho, do céu o Criador.", "", "   Sol        Ré7  Sol           Ré", "3. É Deus soberano da terra e do céu,", "Mi-       Ré     Lá7         Ré", "que feito menino nos vem visitar.", "", "   Sol         Ré7     Sol          Ré", "4. Do seio das nuvens, qual chuva macia,", "Mi-          Ré  Lá7        Ré", "baixou por Maria Jesus Redentor.", "", "   Sol          Ré7   Sol             Ré", "5. Ó noite mais bela, que o mais belo dia!", "Mi-       Ré    Lá7        Ré", "Ao mundo alumia o seu Salvador."], "q": "Adeste fideles Momento por decidir", "rf": []}];
-/* [id, título da secção, etiqueta curta para a navegação, desenho] pela ordem da missa */
+const SONGS = [{"m": "entrada", "t": "Alegrem-se os céus e a terra", "sub": "Entrai, pastores, entrai", "n": "251", "tom": "Mi menor", "nota": "Beatriz canta a 1.ª linha de cada parte; todos respondem. Se for preciso, repete-se do início.", "L": ["Mi-                    Si7       Mi-          Si7", "Alegrem-se os céus e a terra, cantemos com alegria,", "Mi-                 Si7                     Mi-", "Que nasceu o Deus Menino, filho da Virgem Maria. (bis)", "", "Mi-                 Si7       Mi-           Si7", "Entrai, pastores, entrai, por este portal sagrado,", "Mi-              Si7                      Mi-", "Vinde adorar o Menino, numas palhinhas deitado. (bis)", "", "Mi-               Si7         Mi-               Si7", "Só tenho para ofertar-Vos uma alma que Vos quer bem:", "Mi-                 Si7                      Mi-", "Prenda melhor não a tenho, tomai-a, meu doce Bem! (bis)"], "q": "Alegrem-se os céus e a terra Entrai, pastores, entrai", "rf": []}, {"m": "penitencial", "t": "Kyrie eleison", "tom": "Ré", "nota": "Sara canta; todos repetem.", "L": ["Ré Fá#- Si- Fá#- Sol Lá  Ré", "Ky_rie, Ky_ rie, e_  lei_son. (bis)", "", "Ré    Fá#- Si-   Fá#- Sol Lá  Ré", "Chris_te,  Chris_te,  e_  lei_son. (bis)", "", "Ré Fá#- Si- Fá#- Sol Lá  Ré", "Ky_rie, Ky_ rie, e_  lei_son. (bis)"], "q": "Kyrie eleison ", "audio": "audio/ensaio-01-kyrie-eleison.mp3", "audiol": "Ensaio do coro, 11 de dezembro de 2026", "rf": []}, {"m": "gloria", "t": "Glória a Deus nas alturas", "sub": "Glória a Deus na terra e nos céus", "tom": "Ré", "capo": 1, "L": ["Ré       Sol  Lá    Ré      Sol Ré           Sol        Ré   Lá Lá7", "Glória a Deus nas alturas e paz na terra aos homens por Ele ama_dos.", "", "Ré       Lá   Ré         Sol Lá", "Glória a Deus na terra e nos céus!", "Ré Lá   Sol Ré   Sol    Lá Ré", "Glória, gló_ria, paz na terra!", "", "   Ré           Sol           Ré              Lá Ré", "1. Senhor Deus, Rei dos céus, Deus Pai Todo-pode_roso.", "Ré                                             Lá           Sol        Si-", "Nós vos louvamos, nós vos bendizemos, nós vos adoramos, nós vos glorificamos.", "Ré            Sol        Lá           Ré", "Nós vos damos graças por vossa imensa glória.", "", "Ré       Lá   Ré         Sol Lá", "Glória a Deus na terra e nos céus!", "Ré Lá   Sol Ré   Sol    Lá Ré", "Glória, gló_ria, paz na terra!", "", "   Ré           Sol              Ré", "2. Senhor Jesus Cristo, Filho Unigénito,", "       Ré       Sol      Ré      Sol         Ré", "Senhor Deus, Cordeiro de Deus, Filho de Deus Pai.", "Si- Ré    Si-              Fá#-                    Ré", "Vós que tirais o pecado do mundo, tende piedade de nós;", "Ré      Si-                Fá#-      Mi           Si-", "Vós que tirais o pecado do mundo, acolhei a nossa súplica;", "Fá#-      Mi       Fá#-          Si-              Ré", "Vós que estais à direita do Pai, tende piedade de nós.", "", "Ré       Lá   Ré         Sol Lá", "Glória a Deus na terra e nos céus!", "Ré Lá   Sol Ré   Sol    Lá Ré", "Glória, gló_ria, paz na terra!", "", "   Ré                   Sol             Lá    Fá#-       Si-            Mi  Fá#-", "3. Só vós sois o Santo, só vós sois o Senhor, só vós o altíssimo, Jesus Cristo.", "Ré             Sol       Ré        Sol  Lá", "Com o Espírito Santo, na glória de Deus Pai.", "", "Ré       Lá   Ré         Sol Lá", "Glória a Deus na terra e nos céus!", "Ré Lá   Sol Ré   Sol    Lá Ré", "Glória, gló_ria, paz na terra!", "", "Sol Ré   Lá Ré", "Á___men, á__men."], "q": "Glória a Deus nas alturas Glória a Deus na terra e nos céus", "audio": "audio/ensaio-02-gloria.mp3", "audiol": "Ensaio do coro, 11 de dezembro de 2026", "rf": ["Glória a Deus na terra e nos céus!"]}, {"m": "salmo", "t": "Hoje nasceu o nosso Salvador", "sub": "Salmo 95 (96)", "tom": "Lá", "L": ["Lá      Fá#-  Ré       Si- Mi   Si-   Ré        Mi", "Hoje nasceu o nosso Salva__dor, Jesus Cristo, Senhor!", "Fá#-    Ré    Si- Mi Ré Mi Lá", "Hoje nasceu o nos_so Salva_dor.", "", "   Lá                  Mi", "1. Cantai ao Senhor um cântico novo,", "Lá                Ré", "cantai ao Senhor, terra inteira,", "Si-               Ré       Mi    Mi7", "cantai ao Senhor, bendizei o seu nome.", "", "   Lá                       Mi", "2. Anunciai dia a dia a sua salvação,", "Lá                         Ré", "publicai entre as nações a sua glória,", "Si-         Ré       Mi       Mi7", "em todos os povos as suas maravilhas.", "", "   Lá                           Ré", "3. Alegrem-se os céus, exulte a terra,", "Lá                        Mi", "ressoe o mar e tudo o que ele contém,", "Lá                             Ré", "exultem os campos e tudo o que neles existe,", "Si-           Ré      Mi     Mi7", "alegrem-se as árvores das florestas.", "", "   Lá                   Ré", "4. Diante do Senhor que vem,", "Lá              Mi", "que vem para julgar a terra:", "Lá              Ré", "julgará o mundo com justiça", "Si-        Ré      Mi  Mi7", "e os povos com fidelidade."], "q": "Hoje nasceu o nosso Salvador Salmo 95 (96)"}, {"m": "aleluia", "t": "Aleluia", "sub": "Opção A", "tom": "Dó", "nota": "Carina e Sara fazem a 2.ª voz.", "L": ["Dó       Mi-7     Fá     Dó", "Aleluia, Aleluia, Aleluia,", "Fá       Dó       Sol Sol7 Dó", "Aleluia, Aleluia.           (bis)"], "q": "Aleluia Opção A"}, {"m": "aleluia", "t": "Aleluia, já nasceu o Salvador", "sub": "Opção B", "a": "Joaquín Madurga", "tom": "Mi", "L": ["Mi                   Lá            Mi", "Aleluia! Aleluia! Já nasceu o salvador!", "         Dó#-     Fá#-   Si Mi", "Aleluia! Aleluia! Adorai o  redentor!", "", "Mi                 Lá      Mi", "Escutai, amigos, a feliz notícia:", "Lá               Mi               Si         Mi", "Hoje em Belém de Judá nasceu p'ra nós o Salvador.", "", "Mi                 Lá      Mi", "Escutai, amigos, a feliz notícia:", "Lá                  Mi            Si               Mi", "Glória a Deus nas alturas e cá na terra aos homens paz.", "", "Mi                 Lá      Mi", "Escutai, amigos, a feliz notícia:", "Lá                Mi           Si          Mi", "Deus enviou o Seu Filho, Jesus Cristo Salvador."], "q": "Aleluia, já nasceu o Salvador Opção B"}, {"m": "ofertorio", "t": "O Menino está dormindo", "sub": "Natal de Évora", "tom": "Lá", "L": ["Lá            Mi           Si-          Mi  Lá", "O Menino está dormindo nas palhinhas despidinho. (bis)", "Lá             Si-       Mi7                Lá", "Os Anjos estão cantando: Por amor, tão pobrezinho! (bis)", "", "Lá            Mi           Si-       Mi   Lá", "O Menino está dormindo nos braços de S. José. (bis)", "Lá             Si-       Mi7           Lá", "Os Anjos estão cantando: Glória tibi Domine! (bis)", "", "Lá            Mi           Si-       Mi     Lá", "O Menino está dormindo nos braços da Virgem Pura. (bis)", "Lá             Si-       Mi7                 Lá", "Os Anjos estão cantando: Glória a Deus nas alturas! (bis)", "", "Lá            Mi          Si-           Mi Lá", "O Menino está dormindo um sono muito profundo. (bis)", "Lá             Si-       Mi7                Lá", "Os Anjos estão cantando: Viva o Salvador do Mundo! (bis)"], "q": "O Menino está dormindo Natal de Évora", "audio": "audio/ensaio-05-ofertorio-o-menino-esta-dormindo-2a-passagem.mp3", "audiol": "Ensaio do coro, 11 de dezembro de 2026"}, {"m": "santo", "t": "Hossana Hei", "sub": "Opção A, escolhido no ensaio", "tom": "Dó", "capo": 3, "nota": "O mais alegre, escolhido no ensaio de 11 de dezembro.", "rf": ["Hossana Hei, Hossana Ha"], "L": ["   DÓ                LÁ-", "Hossana Hei, Hossana Ha", "        FÁ           SOL          DÓ", "Hossana Hei, hossana Hei, Hossana Ha (BIS)", "", "                                    FA", "O céu e a Terra proclamam a Vossa glória", "             SOL                 DÓ", "Hossana nas alturas, Hossana no amor", "", "                                    FÁ", "Bendito aquele que vem em nome do Senhor", "             SOL                 DO", "Hossana nas alturas, Hossana no Amor"], "audio": "audio/5-santo-hossana-hei.mp3", "audiol": "Coro da paróquia, missa de 15 de novembro de 2026", "q": "Hossana Hei Opção A, escolhido no ensaio"}, {"m": "santo", "t": "Santo", "sub": "Opção B, clássico", "tom": "Lá menor", "nota": "Carina e Sara fazem a 2.ª voz no Hossana.", "L": ["Lá- Ré- Sol Dó", "San_to, San_to,", "Lá-         Ré-          Mi4 Lá-", "Santo é o Senhor Deus do Uni_verso.", "Lá-         Ré-      Sol            Dó", "Os Céus e a terra proclamam a vossa glória.", "Lá-         Ré-   Mi4 Lá-", "Hossana nos Céus, hos_sana.", "", "Lá   Lá7 Ré-  Sol Dó      Lá- Ré-   Mi4 Lá-", "Hossana, Hossana, Hossana nos Céus.      (bis)", "", "Lá-           Ré-    Sol       Dó", "Bendito o que vem em nome do Senhor,", "Lá-         Ré-   Mi4 Lá-", "Hossana nos Céus, hos_sana.", "", "Lá   Lá7 Ré-  Sol Dó      Lá- Ré-   Mi4 Lá-", "Hossana, Hossana, Hossana nos Céus.      (bis)"], "q": "Santo Opção B, clássico", "rf": ["Hossana, Hossana, Hossana nos Céus."]}, {"m": "cordeiro", "t": "Cordeiro de Deus", "sub": "Opção A (n.º 2)", "tom": "Sol", "L": ["Sol         Dó       Ré                Sol Mi-", "Cordeiro de Deus que tiras o pecado do mun_do,", "    Lá-                            Ré", "Tem piedade de nós (Tem piedade de nós)", "    Sol                            Mi-", "Tem piedade de nós (Tem piedade de nós)", "    Lá-                            Ré", "Tem piedade de nós (Tem piedade de nós)", "    Sol        Dó     Sol", "Tem piedade de nós...", "", "Sol         Dó       Ré                Sol Mi-", "Cordeiro de Deus que tiras o pecado do mun_do,", "    Lá-                            Ré", "Tem piedade de nós (Tem piedade de nós)", "    Sol                            Mi-", "Tem piedade de nós (Tem piedade de nós)", "    Lá-                            Ré", "Tem piedade de nós (Tem piedade de nós)", "    Sol        Dó     Sol", "Tem piedade de nós...", "", "Sol         Dó       Ré                Sol Mi-", "Cordeiro de Deus que tiras o pecado do mun_do,", "         Lá-                   Ré", "Dá-nos a Tua paz (Dá-nos a Tua paz)", "         Sol                   Mi-", "Dá-nos a Tua paz (Dá-nos a Tua paz)", "         Lá-                   Ré", "Dá-nos a Tua paz (Dá-nos a Tua paz)", "         Sol Dó     Sol", "Dá-nos a Tua paz..."], "q": "Cordeiro de Deus Opção A (n.º 2)"}, {"m": "cordeiro", "t": "A paz esteja convosco", "sub": "Opção B, com o Cordeiro de Deus", "a": "Missionários da Consolata", "tom": "Mi", "L": ["Mi              Dó#-", "A paz esteja convosco,", "Fá#-               Si7", "disse Jesus aos discípulos.", "Mi                    Dó#-", "Assim como o Pai me enviou,", "Fá#-               Si7", "também vos envio a vós.", "Mi              Dó#-", "A paz esteja convosco,", "Lá      Si7 Mi", "ide e ensi__nai.", "", "Mi                     Fá#-", "Cordeiro de Deus que tirais,", "    Si7                Mi", "que tirais o pecado do mundo,", "Dó#-             Fá#-", "tende piedade de nós,", "Si7              Mi", "tende piedade de nós. (2x)", "         Dó#-      Fá#-   Si7 Mi", "3.ª vez: Dai-nos a paz, a paz_!"], "q": "A paz esteja convosco Opção B, com o Cordeiro de Deus", "audio": "audio/ensaio-09-a-paz-esteja-convosco-cordeiro-2a.mp3", "audiol": "Ensaio do coro, 11 de dezembro de 2026", "rf": []}, {"m": "comunhao", "t": "Feliz Natal, Jesus nasceu", "tom": "Dó", "L": ["Dó", "Feliz Natal, Feliz Natal,", "Ré-      Sol", "Jesus nasceu,", "Dó", "Feliz Natal! (bis)", "", "   Dó                     Ré-", "1. Vem com o Teu brilho e Teu fulgor", "Sol               Dó", "trazer ao mundo o Teu calor.", "", "Dó", "Feliz Natal, Feliz Natal,", "Ré-      Sol", "Jesus nasceu,", "Dó", "Feliz Natal! (bis)", "", "   Dó                Ré-", "2. Ouviu os anjos proclamar", "Sol                 Dó", "a paz que os homens vem salvar.", "", "Dó", "Feliz Natal, Feliz Natal,", "Ré-      Sol", "Jesus nasceu,", "Dó", "Feliz Natal! (bis)", "", "   Dó                  Ré-", "3. Vem das alturas o Senhor", "Sol          Dó", "manifestar o Seu amor.", "", "Dó", "Feliz Natal, Feliz Natal,", "Ré-      Sol", "Jesus nasceu,", "Dó", "Feliz Natal! (bis)"], "q": "Feliz Natal, Jesus nasceu ", "rf": ["Feliz Natal, Feliz Natal,"]}, {"m": "acao", "t": "Noite feliz", "tom": "Sol", "L": ["   Sol", "1. Noite feliz! Noite feliz!", "Ré        Sol", "O Senhor, Deus de amor,", "Dó         Sol         Mi-", "pobrezinho nasceu em Belém.", "Dó          Sol          Mi-", "Eis na lapa Jesus, nosso bem.", "Ré              Sol    Mi-", "Dorme em paz, ó Jesus.", "Sol      Ré     Sol", "Dorme em paz, ó Jesus.", "", "   Sol", "2. Noite feliz! Noite feliz!", "Ré       Sol", "Ó Jesus, Deus da luz,", "Dó            Sol     Mi-", "quão amável é teu coração,", "Dó              Sol         Mi-", "que quiseste nascer nosso irmão", "Ré               Sol  Mi-", "e a nós todos salvar.", "Sol     Ré       Sol", "E a nós todos salvar.", "", "   Sol", "3. Noite feliz! Noite feliz!", "Ré            Sol", "Eis que no ar vem cantar", "Dó           Sol           Mi-", "aos pastores seus anjos no céu,", "Dó              Sol     Mi-", "anunciando a chegada de Deus,", "Ré            Sol  Mi-", "de Jesus Salvador.", "Sol      Ré   Sol", "De Jesus Salvador.", "", "   Sol", "4. Noite de paz! Noite de amor!", "Ré              Sol", "Tudo dorme em redor,", "Dó                    Sol      Mi-", "entre os astros que espargem a luz,", "Dó            Sol    Mi-", "indicando o Menino Jesus.", "Ré                  Sol  Mi-", "Brilha a estrela da paz.", "Sol        Ré       Sol", "Brilha a estrela da paz."], "q": "Noite feliz "}, {"m": "final", "t": "Glória in excelsis Deo", "sub": "Ah! Vinde todos à porfia", "n": "243", "tom": "Mi", "L": ["Mi                Si7 Mi", "Ah! Vinde todos à por_fia", "               Si7   Mi", "cantar um hino de louvor,", "              Si7   Mi", "hino de paz e de alegria,", "                    Si7  Mi", "que os anjos cantam ao Senhor.", "", "Mi7 Dó# Fá#- Si7 Mi Lá Si7  Dó#-   Si7 Mi Lá Mi Si7", "Gló_________ ____ri_a, in excelsis De__o!", "Mi7 Dó# Fá#- Si7 Mi Lá Si7  Dó#-   Si7 Mi Lá Mi Si7 Mi", "Gló_________ ____ri_a, in excelsis De__o!", "", "Mi               Si7 Mi", "Naquela noite ventu__rosa", "                Si7  Mi", "em que nasceu o Salvador,", "                 Si7  Mi", "os anjos com voz harmoniosa", "             Si7     Mi", "deram no céu este clamor.", "", "Mi              Si7 Mi", "Há uma voz pela cam_pina", "               Si7     Mi", "anunciando que Deus nasceu.", "                  Si7  Mi", "Naquela gruta tão pobrezinha", "                Si7 Mi", "cantam os anjos do  céu.", "", "Mi              Si7 Mi", "Ajuntai-vos aos pas_tores", "              Si7 Mi", "na lapinha de Be__lém,", "               Si7 Mi", "saudai com mil lou_vores", "                 Si7   Mi", "Deus-Amor que ao mundo vem.", "", "Mi                 Si7   Mi", "Que vemos nós! Ai, que pobreza!", "                   Si7    Mi", "É este o grão Deus dos mortais?", "                  Si7  Mi", "Palhas, presépio, só nudeza!", "               Si7     Mi", "Anjos, dizei a quem cantais?", "", "Mi               Si7 Mi", "Mas que vemos? Peque_nino", "                Si7 Mi", "sobre palhas de ani_mais", "                Si7 Mi", "reclinado o Rei Di__vino?", "              Si7     Mi", "Céus, dizei a quem cantais?"], "q": "Glória in excelsis Deo Ah! Vinde todos à porfia"}, {"m": "outros", "t": "Adeste fideles", "sub": "Momento por decidir", "tom": "Sol", "L": ["Sol    Ré7      Sol        Ré", "Adeste fideles, laeti triumphantes,", "Mi-     Ré     Lá7    Ré", "Venite, venite in Bethlehem!", "", "Sol     Dó Sol Ré    Dó  Ré Ré7", "Natum vide_te, Regem angelo_rum:", "Sol     Dó Sol              Dó     Ré7", "Venite ado_remus, Venite adoremus,", "Dó      Ré Ré7   Sol", "Venite ado_remus Dominum.", "", "   Sol           Ré7    Sol          Ré", "1. Jesus veio ao mundo, que paz e bondade,", "Mi-       Ré      Lá7         Ré", "oh quanta doçura, amor e humildade!", "", "   Sol         Ré7    Sol           Ré", "2. Jesus no presépio, mas vede que amor:", "Mi-      Ré        Lá7          Ré", "nasceu pobrezinho, do céu o Criador.", "", "   Sol        Ré7  Sol           Ré", "3. É Deus soberano da terra e do céu,", "Mi-       Ré     Lá7         Ré", "que feito menino nos vem visitar.", "", "   Sol         Ré7     Sol          Ré", "4. Do seio das nuvens, qual chuva macia,", "Mi-          Ré  Lá7        Ré", "baixou por Maria Jesus Redentor.", "", "   Sol          Ré7   Sol             Ré", "5. Ó noite mais bela, que o mais belo dia!", "Mi-       Ré    Lá7        Ré", "Ao mundo alumia o seu Salvador."], "q": "Adeste fideles Momento por decidir", "rf": []}];
+/* [id, título da secção, etiqueta curta para a navegação] pela ordem da missa */
 const MOMENTS = [
-  ["entrada","Entrada","Entrada","star"],["penitencial","Ato penitencial","Ato penitencial","candle"],["gloria","Glória","Glória","angel"],
-  ["salmo","Salmo responsorial","Salmo","note"],["aleluia","Aclamação ao Evangelho","Aclamação","bell"],
-  ["ofertorio","Ofertório","Ofertório","gift"],["santo","Santo","Santo","flake"],["cordeiro","Rito da paz e Cordeiro de Deus","Paz e Cordeiro","sheep"],
-  ["comunhao","Comunhão","Comunhão","chalice"],["acao","Ação de graças","Ação de graças","heart"],["final","Final","Final","tree"],
-  ["outros","Ainda sem momento definido","Por definir","star"]
+  ["entrada","Entrada","Entrada"],["penitencial","Ato penitencial","Ato penitencial"],["gloria","Glória","Glória"],
+  ["salmo","Salmo responsorial","Salmo"],["aleluia","Aclamação ao Evangelho","Aclamação"],
+  ["ofertorio","Ofertório","Ofertório"],["santo","Santo","Santo"],["cordeiro","Rito da paz e Cordeiro de Deus","Paz e Cordeiro"],
+  ["comunhao","Comunhão","Comunhão"],["acao","Ação de graças","Ação de graças"],["final","Final","Final"],
+  ["outros","Ainda sem momento definido","Por definir"]
 ];
 SONGS.forEach(s => { if (!MOMENTS.some(([id]) => id === s.m)) s.m = "outros"; });
 
@@ -639,19 +564,6 @@ function renderLyrics(s){
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10 5.6-.6 9.4-4.4 10-10z"/></svg>';
 
 const PLAY_BTN = '<span class="ic" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span>';
-const ICON = {
-  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10 5.6-.6 9.4-4.4 10-10z"/></svg>',
-  candle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c2.4 2.6 2.8 4.6 0 6.5-2.8-1.9-2.4-3.9 0-6.5z"/><rect x="9" y="9.5" width="6" height="13" rx="1.2"/></svg>',
-  angel: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="3"/><path d="M12 9.5l5 12.5H7z"/><path d="M10.4 11.5C6.5 8 3 9 2 12.6c3 1.3 5.4 1.2 7.4.2zM13.6 11.5c3.9-3.5 7.4-2.5 8.4 1.1-3 1.3-5.4 1.2-7.4.2z"/></svg>',
-  note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.6L20 2v13.4a3.2 3.2 0 1 1-2-2.96V6.5l-7 1.65v9.25a3.2 3.2 0 1 1-2-2.96z"/></svg>',
-  bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 0 1 2 2v.6A6.2 6.2 0 0 1 18 10.5V15l2 3H4l2-3v-4.5A6.2 6.2 0 0 1 10 4.6V4a2 2 0 0 1 2-2zM9.8 19.5h4.4a2.2 2.2 0 0 1-4.4 0z"/></svg>',
-  gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h8v4H3zM13 8h8v4h-8zM4.5 13.5H11V22H4.5zM13 13.5h6.5V22H13zM12 7.5C10 2.2 4.6 3 5.6 6c.5 1.6 3.2 1.5 6.4 1.5zm0 0c2-5.3 7.4-4.5 6.4-1.5-.5 1.6-3.2 1.5-6.4 1.5z"/></svg>',
-  flake: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2M12 5.5l2.2-2M12 18.5l-2.2 2M12 18.5l2.2 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-  sheep: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16v5M14 16v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.5 8.5a3.2 3.2 0 0 1 5-2.2 3.2 3.2 0 0 1 5.3 1.4 3.3 3.3 0 0 1 .7 6A3.2 3.2 0 0 1 13 16.3a3.3 3.3 0 0 1-4.6 0A3.3 3.3 0 0 1 4.6 12a3.2 3.2 0 0 1 1.9-3.5z"/><circle cx="19.8" cy="9" r="2.6"/></svg>',
-  chalice: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12c0 5-2 8-5 8.8V19h3.5v2h-9v-2H11v-7.2C8 11 6 8 6 3z"/></svg>',
-  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.2 2 12 2 8.2a5 5 0 0 1 10-1.4A5 5 0 0 1 22 8.2c0 3.8-3 7-10 12.8z"/></svg>',
-  tree: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l5 7h-3l5 7h-6V22h-2v-6.5H5l5-7H7z"/></svg>'
-};
 /* «Opção A», «Opção B» no subtítulo: várias opções para o mesmo momento, mostradas em separadores */
 const OPT = /^Opção\s+[A-Z]\b/i;
 function songCard(s, i, off){
@@ -689,12 +601,12 @@ function build(){
   const nav = document.getElementById("nav"), main = document.getElementById("main");
   const present = MOMENTS.filter(([id]) => SONGS.some(s => s.m === id));
   nav.innerHTML = present.map(([id,,short]) => `<a href="#${id}">${short}</a>`).join("");
-  main.innerHTML = present.map(([id, label, , ico]) => {
+  main.innerHTML = present.map(([id, label]) => {
     const list = SONGS.map((s, i) => [s, i]).filter(([s]) => s.m === id);
     const opts = list.length > 1 && list.every(([s]) => OPT.test(s.sub || ""));
     const tabs = !opts ? "" : `<div class="opts" role="group" aria-label="Opções para ${esc(label)}">` +
       list.map(([s, i], k) => `<button type="button" data-opt="${i}" aria-pressed="${k === 0}"><b>${esc(s.sub.match(OPT)[0])}</b><span>${esc(s.t)}</span></button>`).join("") + "</div>";
-    return `<section class="moment" id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${ICON[ico] || ICON.star}<span>${label}</span></h2>` + tabs +
+    return `<section class="moment" id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}"><span>${label}</span></h2>` + tabs +
       list.map(([s, i], k) => songCard(s, i, opts && k > 0)).join("") + "</section>";
   }).join("");
 }
@@ -958,23 +870,8 @@ function filtrar(){
   measureBar(); navEnd(); spy();
 }
 
-/* ---------- Neve no cabeçalho (só com movimento permitido) ---------- */
-function nevar(){
-  const box = document.getElementById("snow");
-  if (!box || reduce.matches) return;
-  const h = () => box.style.setProperty("--h", (box.offsetHeight + 24) + "px");
-  let html = "";
-  for (let k = 0; k < 18; k++) {
-    const r = x => ((Math.sin((k + 1) * x) + 1) / 2);   /* pseudo-aleatório estável */
-    html += `<i style="--l:${(r(12.9898) * 96 + 2).toFixed(1)}%;--s:${(2 + r(78.233) * 3).toFixed(1)}px;--d:${(9 + r(37.719) * 9).toFixed(1)}s;--dl:-${(r(4.581) * 16).toFixed(1)}s;--x:${(r(93.989) * 50 - 25).toFixed(0)}px"></i>`;
-  }
-  box.innerHTML = html; h();
-  addEventListener("resize", h);
-}
-
 /* ---------- Arranque ---------- */
 build();
-nevar();
 sections = Array.from(document.querySelectorAll("section.moment"));
 links = Array.from(nav.querySelectorAll("a"));
 setNotation(notation);
