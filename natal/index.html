@@ -297,6 +297,9 @@ footer p+p{margin-top:8px}
 .lab{color:var(--red)}
 .rep{padding:0;border:0;border-radius:0;font-size:.8125rem;font-style:italic;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--red)}
 .sheet .rf{color:var(--ink)}
+.sheet .pair{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:4px}
+.sheet .wd{display:inline-flex;white-space:pre}
+.sheet .sg{display:inline-flex;flex-direction:column;white-space:pre}
 .when{margin:6px 0 0;font-size:.8125rem;line-height:1.4;color:var(--gold-ink)}
 .nota{margin:12px 0 0;padding:10px 14px;border-left:2px solid var(--gold-accent);background:var(--chip);color:var(--ink);font-size:.9375rem;line-height:1.5}
 .nota .lab{display:inline;margin:0 8px 0 0}
@@ -472,9 +475,51 @@ function renderSheet(s, i){
   const k = shift[i] || 0;
   // as linhas de letra vêm pela mesma ordem que em lyricBlocks: assim sabe-se quais são do refrão (a negrito, pedido da Jeannie)
   const rf = lyricBlocks(s).flatMap(b => b.lines.map(() => b.refrain)); let n = 0;
-  return s.L.map(l => isChordLine(l)
-    ? '<span class="cl">' + renderChordLine(l, k) + "\n</span>"
-    : (l.trim() && rf[n++]) ? '<b class="rf">' + esc(l) + "</b>\n" : esc(l) + "\n").join("");
+  const L = s.L, out = [];
+  for (let j = 0; j < L.length; j++) {
+    const l = L[j];
+    if (isChordLine(l)) {
+      const nx = L[j + 1];
+      /* acordes por cima de uma linha de letra: o par passa a blocos (acorde + sílaba) que dão a volta no telemóvel */
+      if (nx !== undefined && nx.trim() && !isChordLine(nx)) {
+        out.push(renderPair(l, nx, k, rf[n++])); j++; continue;
+      }
+      out.push('<span class="cl">' + renderChordLine(l, k) + "\n</span>");
+    } else out.push((l.trim() && rf[n++]) ? '<b class="rf">' + esc(l) + "</b>\n" : esc(l) + "\n");
+  }
+  return out.join("");
+}
+function renderPair(cl, ly, k, bold){
+  const toks = []; cl.replace(/\S+/g, (tok, idx) => { toks.push([tok, idx]); return tok; });
+  const segs = [];
+  if (toks[0][1] > 0) (ly.slice(0, toks[0][1]).match(/\s*\S+\s*|\s+/g) || []).forEach(p => segs.push(["", p]));
+  toks.forEach(([tok, idx], i) => {
+    const end = i + 1 < toks.length ? toks[i + 1][1] : Infinity;
+    /* só a 1.ª palavra fica presa ao acorde; as restantes ficam soltas para a linha poder dar a volta */
+    const parts = ly.slice(idx, end).match(/\s*\S+\s*|\s+/g) || [""];
+    parts.forEach((p, q) => segs.push([q ? "" : tok, p]));
+  });
+  /* espaços no início de uma sílaba com acorde passam para o bloco anterior: o acorde fica por cima da palavra */
+  for (let i = 1; i < segs.length; i++) {
+    const m = segs[i][1].match(/^\s+(?=\S)/);
+    if (m && segs[i][0]) { segs[i - 1][1] += m[0]; segs[i][1] = segs[i][1].slice(m[0].length); }
+  }
+  const letter = /[\p{L}\p{N}_.\u2011-]/u;
+  let html = "", grp = "";
+  segs.forEach(([tok, txt], i) => {
+    const name = tok ? chordName(tok, k) : "";
+    const isC = tok && CHORD.test(strip(tok));
+    const ch = tok ? (isC ? '<span class="c">' + esc(name) + "</span>" : esc(tok)) : " ";
+    const w = tok ? name.length + 1 : 0;
+    const body = txt ? (bold ? '<b class="rf">' + esc(txt) + "</b>" : esc(txt)) : " ";
+    grp += `<span class="sg"${w ? ` style="min-width:${w}ch"` : ""}><span class="ch">${ch}</span><span class="ly">${body}</span></span>`;
+    const nxt = segs[i + 1];
+    /* sílaba cortada a meio da palavra: fica junta com a seguinte, para a linha não partir dentro da palavra */
+    const mid = nxt && txt && nxt[1] && letter.test(txt.slice(-1)) && letter.test(nxt[1][0]);
+    if (!mid) { html += '<span class="wd">' + grp + "</span>"; grp = ""; }
+  });
+  if (grp) html += '<span class="wd">' + grp + "</span>";
+  return '<span class="pair">' + html + "</span>";
 }
 function fmtShift(k){ return k === 0 ? "tom orig." : (k > 0 ? "+" : "−") + Math.abs(k); }
 /* Tom do cântico («Mi menor», «Ré»): acompanha a transposição e a notação escolhida */
