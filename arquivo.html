@@ -584,7 +584,10 @@ function build(){
     if (!ARQ) {
       const fut = s => (s.desde || "") > HOJE;
       list.sort((a, b) => (fut(a[0]) - fut(b[0])) || (fut(a[0]) ? (a[0].desde > b[0].desde ? 1 : -1) : ((b[0].desde || "") > (a[0].desde || "") ? 1 : -1)));
-      list.forEach(([s, i], k) => { tags[i] = !fut(s) && k > 0 ? "Outra opção" : ""; });
+      if (list.length > 1 && list.every(([s]) => s.op)) {   // "op" nos dados: opções numeradas, por essa ordem
+        list.sort((a, b) => a[0].op - b[0].op);
+        list.forEach(([s, i]) => { tags[i] = s.op + ".ª opção"; });
+      } else list.forEach(([s, i], k) => { tags[i] = !fut(s) && k > 0 ? "Outra opção" : ""; });
     }
     return `<section class="moment" id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${STAR}<span>${label}</span></h2>` +
       list.map(([s, i]) => songCard(s, i, tags[i])).join("") + "</section>";
